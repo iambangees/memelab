@@ -49,6 +49,33 @@
   @media (min-width:700px){.wrap{max-width:880px;padding:36px 24px 64px}h1{font-size:clamp(36px,4.5vw,44px)}.tag{max-width:72ch;font-size:17px}.hero-img{max-width:860px;margin-inline:auto}}
   @media (min-width:1024px){.wrap{max-width:1120px}.card{padding:24px}.card>*{max-width:840px;margin-left:auto;margin-right:auto}canvas.stage,img.stage{max-width:780px}}
   @media (max-width:520px){.wrap{padding:20px 12px 44px}.card{padding:14px}.tab{font-size:14.5px;padding:12px 6px}.row button{flex:1 1 140px}}
+  /* Icon system + polish pass */
+  body{background:radial-gradient(1000px 520px at 50% -120px,#3b2d63 0%,var(--bg) 58%)}
+  .ic{display:inline-block;vertical-align:-.22em;flex:none}
+  .ic-wrap{display:inline-flex;align-items:center;justify-content:center}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand-tile{width:50px;height:50px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;
+    color:#171106;background:linear-gradient(145deg,#ffe873,#ffd23e 55%,#f5a400);
+    box-shadow:0 11px 27px rgba(255,210,62,.32),inset 0 1px 0 rgba(255,255,255,.6)}
+  .tab{display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
+  .tab:hover{transform:translateY(-1px)}
+  .tab.on{box-shadow:0 10px 24px rgba(255,210,62,.28)}
+  .tab.on.green{box-shadow:0 10px 24px rgba(37,211,102,.3)}
+  .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 38px rgba(0,0,0,.32)}
+  .drop{display:flex;flex-direction:column;align-items:center;gap:7px;transition:border-color .15s ease,color .15s ease,background .15s ease}
+  .drop:hover{background:rgba(255,210,62,.05)}
+  .drop .ic{color:var(--accent)} #stkDrop .ic{color:var(--accent2)}
+  button.act,button.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  button.act:hover,button.ghost:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(0,0,0,.3)}
+  button.act:active,button.ghost:active{transform:scale(.98)}
+  button:focus-visible,a:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid rgba(255,210,62,.7);outline-offset:2px}
+  label{display:flex;align-items:center;gap:7px} label .ic{color:var(--accent)}
+  .bg-dot{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:none}
+  .bg-checker{background:repeating-conic-gradient(#8b7fb8 0% 25%,#241d38 0% 50%) 0 0/8px 8px}
+  .steps li::marker{color:var(--accent);font-weight:800}
+  .steps .ic{color:var(--accent)}
+  @media (prefers-reduced-motion:reduce){.tab,button.act,button.ghost,.drop{transition:none}.tab:hover,button.act:hover,button.ghost:hover{transform:none}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -57,60 +84,60 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>MemeLab</h1>
+  <div class="brand"><span class="brand-tile" data-icon="laugh" data-icon-size="29"></span><h1>MemeLab</h1></div>
   <p class="tag">Make memes. Ship stickers. Everything runs in your browser — your pictures never leave your device.</p>
   <img class="hero-img" src="banner.png" alt="MemeLab — meme maker and WhatsApp sticker maker">
 
   <div class="tabs">
-    <button class="tab on" id="tabMeme">😂 Meme Maker</button>
-    <button class="tab" id="tabSticker">🟢 Sticker Maker</button>
+    <button class="tab on" id="tabMeme"><span data-icon="laugh" data-icon-size="20"></span>Meme Maker</button>
+    <button class="tab" id="tabSticker"><span data-icon="sticker" data-icon-size="20"></span>Sticker Maker</button>
   </div>
 
   <!-- MEME MODE -->
   <div class="card" id="modeMeme">
-    <div class="drop" id="memeDrop">Tap to choose a photo or GIF<br><small>or drag & drop it here · GIFs export as the frame on screen when you download</small></div>
+    <div class="drop" id="memeDrop" role="button" tabindex="0"><span data-icon="image" data-icon-size="34"></span><span>Tap to choose a photo or GIF</span><small>or drag &amp; drop it here · GIFs export as the frame on screen when you download</small></div>
     <input type="file" id="memeFile" accept="image/*" class="hidden">
     <div style="margin-top:14px"><canvas id="memeCanvas" class="stage" width="720" height="540"></canvas></div>
-    <label>Top text</label>
+    <label><span data-icon="type" data-icon-size="15"></span>Top text</label>
     <input type="text" id="topText" placeholder="WHEN THE GROUP CHAT">
-    <label>Bottom text</label>
+    <label><span data-icon="type" data-icon-size="15"></span>Bottom text</label>
     <input type="text" id="botText" placeholder="FINALLY AGREES ON A TIME">
-    <label>Text size</label>
+    <label><span data-icon="sliders" data-icon-size="15"></span>Text size</label>
     <input type="range" id="fontSize" min="24" max="120" value="56">
     <div class="row">
-      <button class="act" id="btnMemeDl">Download meme (PNG)</button>
-      <button class="ghost" id="btnToSticker">Make a sticker from this meme →</button>
-      <button class="ghost" id="btnSample">Start with a plain background</button>
+      <button class="act" id="btnMemeDl"><span data-icon="download" data-icon-size="18"></span>Download meme (PNG)</button>
+      <button class="ghost" id="btnToSticker"><span data-icon="sticker" data-icon-size="18"></span>Make a sticker from this meme<span data-icon="arrowRight" data-icon-size="16"></span></button>
+      <button class="ghost" id="btnSample"><span data-icon="refresh" data-icon-size="18"></span>Start with a plain background</button>
     </div>
     <p class="note">Classic meme style: bold capitals with a black outline. Type, slide, download.</p>
   </div>
 
   <!-- STICKER MODE -->
   <div class="card hidden" id="modeSticker">
-    <div class="drop" id="stkDrop">Tap to choose an image or GIF<br><small>GIF? It plays below — capture the exact frame you want</small></div>
+    <div class="drop" id="stkDrop" role="button" tabindex="0"><span data-icon="sticker" data-icon-size="34"></span><span>Tap to choose an image or GIF</span><small>GIF? It plays below — capture the exact frame you want</small></div>
     <input type="file" id="stkFile" accept="image/*" class="hidden">
     <div style="margin-top:14px"><img id="stkPreview" class="stage" alt="Sticker source preview"></div>
     <div class="row">
-      <button class="ghost" id="btnCapture">📸 Capture this frame (GIFs)</button>
+      <button class="ghost" id="btnCapture"></button>
     </div>
-    <label>Padding around the picture</label>
+    <label><span data-icon="layers" data-icon-size="15"></span>Padding around the picture</label>
     <input type="range" id="stkPad" min="0" max="120" value="28">
-    <label>Background</label>
+    <label><span data-icon="palette" data-icon-size="15"></span>Background</label>
     <div class="row" style="margin-top:2px">
-      <button class="ghost" data-bg="transparent">Transparent</button>
-      <button class="ghost" data-bg="#ffffff">White</button>
-      <button class="ghost" data-bg="#ffd23e">Yellow</button>
-      <button class="ghost" data-bg="#25d366">Green</button>
+      <button class="ghost" data-bg="transparent"><span class="bg-dot bg-checker"></span>Transparent</button>
+      <button class="ghost" data-bg="#ffffff"><span class="bg-dot" style="background:#ffffff"></span>White</button>
+      <button class="ghost" data-bg="#ffd23e"><span class="bg-dot" style="background:#ffd23e"></span>Yellow</button>
+      <button class="ghost" data-bg="#25d366"><span class="bg-dot" style="background:#25d366"></span>Green</button>
     </div>
     <div class="row">
-      <button class="act green" id="btnStickerDl">Download WhatsApp sticker (.webp)</button>
+      <button class="act green" id="btnStickerDl"><span data-icon="whatsapp" data-icon-size="19"></span>Download WhatsApp sticker (.webp)</button>
     </div>
     <p class="note" id="stkInfo">Stickers are exported at 512×512 WebP — WhatsApp's own format and size. <span class="size" id="stkSize"></span></p>
     <label>Getting it into WhatsApp</label>
     <ol class="steps">
       <li>Download the sticker file above.</li>
       <li>Open any WhatsApp chat, <b>attach the file and send it</b>.</li>
-      <li><b>Tap the sticker → Add to favourites</b> (⭐). Done — it lives in your sticker tray.</li>
+      <li><b>Tap the sticker, then Add to favourites</b> <span data-icon="starFill" data-icon-size="16"></span>. Done — it lives in your sticker tray.</li>
       <li>Newer WhatsApp versions can also make stickers directly: long-press a photo in a chat → <b>Create sticker</b>.</li>
     </ol>
   </div>
@@ -118,8 +145,13 @@
   <p class="note" style="margin-top:18px">MemeLab is a static page: no uploads, no accounts, no tracking. Animated GIF → *animated* sticker isn't possible in a plain browser (WhatsApp's animated format needs an encoder a web page doesn't have) — so GIFs become stickers from a frame you choose. Built by Bangees.</p>
 </div>
 
+<script src="icons.js"></script>
+<script>MemeLabIcons.hydrate();</script>
 <script>
 const $ = (id) => document.getElementById(id);
+["memeDrop", "stkDrop"].forEach(id => $(id).addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $(id).click(); }
+}));
 
 // ---------- tabs ----------
 function setMode(sticker) {
@@ -197,7 +229,12 @@ function captureFrame() {
   cv.width = pv.naturalWidth || 480; cv.height = pv.naturalHeight || 480;
   try { cv.getContext("2d").drawImage(pv, 0, 0); stkCaptured = cv; } catch (e) { /* tainted or not ready */ }
 }
-$("btnCapture").onclick = () => { captureFrame(); $("btnCapture").textContent = "📸 Frame captured ✓ — download when ready"; setTimeout(() => $("btnCapture").textContent = "📸 Capture this frame (GIFs)", 1800); };
+function paintCapture(captured) {
+  $("btnCapture").innerHTML = MemeLabIcons.icon(captured ? "checkCircle" : "camera", 18) +
+    (captured ? "Frame captured — download when ready" : "Capture this frame (GIFs)");
+}
+paintCapture(false);
+$("btnCapture").onclick = () => { captureFrame(); paintCapture(true); setTimeout(() => paintCapture(false), 1800); };
 
 function stickerCanvas() {
   const S = 512, pad = +$("stkPad").value;
@@ -227,7 +264,7 @@ $("btnStickerDl").onclick = () => {
       const a = document.createElement("a"); a.download = "sticker.png"; a.href = URL.createObjectURL(b); a.click(); return;
     }
     if (b.size > 100 * 1024 && q > 0.45) { tryQ(q - 0.17); return; }
-    $("stkSize").textContent = `Exported: ${(b.size / 1024).toFixed(0)} KB WebP ✓`;
+    $("stkSize").textContent = `Exported: ${(b.size / 1024).toFixed(0)} KB WebP`;
     const a = document.createElement("a"); a.download = "sticker.webp"; a.href = URL.createObjectURL(b); a.click();
   }, "image/webp", q);
   tryQ(0.92);
@@ -236,7 +273,7 @@ $("btnStickerDl").onclick = () => {
 drawMeme();
 </script>
 
-<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;">More projects by Bangees →</a></nav></footer>
+<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:7px;"><span data-icon="sparkles" data-icon-size="17"></span>More projects by Bangees<span data-icon="arrowRight" data-icon-size="16"></span></a></nav></footer>
 <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
 </body>
 </html>
